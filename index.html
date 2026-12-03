@@ -49,7 +49,7 @@
         }
         .js .fade-up.visible { opacity: 1; transform: translateY(0); }
 
-        section[id] { scroll-margin-top: 5rem; }
+        section[id], article[id] { scroll-margin-top: 5rem; }
 
         a:focus-visible,
         button:focus-visible {
@@ -153,7 +153,7 @@
 
     <main class="flex-grow pt-24 pb-12">
         <!-- Hero -->
-        <section class="max-w-5xl mx-auto px-6 pt-20 pb-20">
+        <section class="max-w-5xl mx-auto px-6 pt-14 pb-12 md:pt-20 md:pb-16">
             <div class="max-w-3xl fade-up">
                 <div class="flex flex-wrap items-center gap-2 mb-7">
                     <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-xl text-slate-200 text-xs font-medium">
@@ -171,17 +171,17 @@
                         <span data-i18n="hero_location">Kazakhstan · GMT+5</span>
                     </span>
                 </div>
-                <h1 class="text-5xl md:text-6xl font-bold mb-6 text-white tracking-tight glow-text leading-[1.05]" data-i18n="hero_h1">I automate business workflows and connect the systems behind them.</h1>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 text-white tracking-tight glow-text leading-[1.05]" data-i18n="hero_h1">Business automation &amp; API integrations</h1>
                 <p class="text-xl md:text-2xl font-medium mb-8 text-slate-400 tracking-tight leading-snug" data-i18n="hero_role">
-                    AI Automation &amp; Integration Engineer | Product Builder
+                    Denis · Independent developer based in Kazakhstan
                 </p>
                 <p class="text-base md:text-lg text-slate-400 mb-10 leading-relaxed max-w-2xl" data-i18n="hero_desc">
-                    I use n8n, APIs, webhooks, and Python to connect tools, turn incoming requests into structured data, and give operators a clear place to review exceptions.
+                    I connect the tools teams already use, automate their handoffs, and build Python services where a workflow needs custom logic or stored state.
                 </p>
                 <div class="flex flex-wrap gap-3">
                     <a href="#projects"
                         class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-white text-slate-900 text-sm font-semibold hover:opacity-90 active:scale-[.985] transition-all duration-200">
-                        <span data-i18n="btn_projects">Explore projects</span>
+                        <span data-i18n="btn_projects">See selected work</span>
                         <span aria-hidden="true">↗</span>
                     </a>
                     <a href="https://github.com/darknesslake" target="_blank" rel="noopener noreferrer"
@@ -206,20 +206,34 @@
         <section id="projects" class="max-w-5xl mx-auto px-6 py-12">
             <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3 fade-up">
                 <span class="w-8 h-px bg-white/20"></span>
-                <span data-i18n="projects_title">Featured projects</span>
+                <span data-i18n="projects_title">Selected work</span>
             </h2>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- AI Freight Desk -->
-                <article class="fade-up rounded-2xl border border-white/15 bg-white/[0.05] backdrop-blur-xl p-6 hover:border-white/25 hover:bg-white/[0.07] transition-all duration-300 flex flex-col md:col-span-2">
+                <article id="ai-freight-desk" class="fade-up rounded-2xl border border-white/15 bg-white/[0.05] backdrop-blur-xl p-6 hover:border-white/25 hover:bg-white/[0.07] transition-all duration-300 flex flex-col md:col-span-2">
                     <div class="flex flex-wrap justify-between items-start mb-5 gap-4">
                         <span class="inline-flex items-center px-3 py-1 rounded-full border border-white/10 bg-white/[0.05] text-slate-200 text-[11px] font-medium" data-i18n="p0_tag_active">MVP in development · Logistics automation</span>
                     </div>
                     <h3 class="text-2xl font-semibold text-white mb-3 tracking-tight" data-i18n="p0_title">AI Freight Desk</h3>
                     <p class="text-slate-400 text-sm leading-relaxed mb-6 max-w-3xl" data-i18n="p0_desc">
-                        I’m building a request-to-quote workflow for freight forwarders and 3PL teams. It extracts and validates shipment details, applies pricing rules to rate data, and prepares a draft that an operator reviews before sending.
+                        Freight teams need shipment details and matching rates before they can quote. I’m building a request-to-quote MVP that turns inbound requests into drafts an operator can review.
                     </p>
-                    <p class="text-slate-300 text-sm font-medium mb-5" data-i18n="p0_flow">Inbound request → Validated shipment details → Quote draft → Operator approval</p>
+                    <dl class="grid gap-4 md:grid-cols-3 mb-5">
+                        <div class="border-t border-white/15 pt-3">
+                            <dt class="text-sm font-semibold text-white" data-i18n="freight_intake_title">Extract and validate</dt>
+                            <dd class="mt-1 text-sm leading-relaxed text-slate-300" data-i18n="freight_intake_desc">AI extracts shipment details from the request. Validation flags missing fields before pricing starts.</dd>
+                        </div>
+                        <div class="border-t border-white/15 pt-3">
+                            <dt class="text-sm font-semibold text-white" data-i18n="freight_price_title">Apply pricing rules</dt>
+                            <dd class="mt-1 text-sm leading-relaxed text-slate-300" data-i18n="freight_price_desc">Pricing uses rate data and explicit rules so the operator can review how the draft was calculated.</dd>
+                        </div>
+                        <div class="border-t border-white/15 pt-3">
+                            <dt class="text-sm font-semibold text-white" data-i18n="freight_review_title">Review before sending</dt>
+                            <dd class="mt-1 text-sm leading-relaxed text-slate-300" data-i18n="freight_review_desc">The operator checks the shipment details and draft quote before approving it for the customer.</dd>
+                        </div>
+                    </dl>
+                    <p class="mb-6 text-sm leading-relaxed text-slate-300" data-i18n="freight_example">Example: if a shipment is missing dimensions, the workflow flags the gap before it prepares a price.</p>
                     <div class="flex flex-wrap gap-1.5 mt-auto">
                         <span class="px-2.5 py-1 text-[11px] font-medium border border-white/10 bg-white/[0.04] text-slate-300 rounded-full">AI Automation</span>
                         <span class="px-2.5 py-1 text-[11px] font-medium border border-white/10 bg-white/[0.04] text-slate-300 rounded-full">FastAPI</span>
@@ -230,7 +244,7 @@
                     </div>
                 </article>
 
-                <article class="fade-up group rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6 hover:border-white/20 hover:bg-white/[0.06] transition-all duration-300 flex flex-col">
+                <article id="easyaller" class="fade-up group rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6 hover:border-white/20 hover:bg-white/[0.06] transition-all duration-300 flex flex-col">
                     <div class="flex flex-wrap justify-between items-start mb-4 gap-3">
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.05] text-slate-300 text-[11px] font-medium" data-i18n="p_easyaller_tag">Open source · Pre-alpha</span>
                         <a href="https://github.com/darknesslake/Easyaller" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center rounded-full border border-white/10 px-3 text-xs font-medium text-slate-300 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-white" data-i18n="link_source">View source ↗</a>
@@ -239,6 +253,12 @@
                     <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-grow" data-i18n="p_easyaller_desc">
                         I built a Windows 11 workstation provisioning tool that applies reusable configuration profiles, runs an ordered application install queue, and reports differences between a PC and its intended configuration.
                     </p>
+                    <figure class="mb-4">
+                        <img src="https://raw.githubusercontent.com/darknesslake/Easyaller/main/docs/assets/profiles-preview.png" loading="lazy" decoding="async" alt="Easyaller start screen and workstation profile manager" data-i18n-alt="easy_screenshot" class="w-full aspect-video object-contain rounded-lg bg-black/30 border border-white/10">
+                        <figcaption class="mt-2">
+                            <a href="https://github.com/darknesslake/Easyaller/blob/main/docs/assets/profiles-preview.png" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-slate-300 underline underline-offset-4 hover:text-white" data-i18n="easy_screenshot_link">Open screenshot ↗</a>
+                        </figcaption>
+                    </figure>
                     <div class="flex flex-wrap gap-1.5">
                         <span class="px-2.5 py-1 text-[11px] font-medium border border-white/10 bg-white/[0.04] text-slate-300 rounded-full">Windows 11</span>
                         <span class="px-2.5 py-1 text-[11px] font-medium border border-white/10 bg-white/[0.04] text-slate-300 rounded-full">Workstation provisioning</span>
@@ -246,10 +266,10 @@
                 </article>
 
                 <!-- Sirekees -->
-                <article class="fade-up group rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6 hover:border-white/20 hover:bg-white/[0.06] transition-all duration-300 flex flex-col">
+                <article id="sirekees" class="fade-up group rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6 hover:border-white/20 hover:bg-white/[0.06] transition-all duration-300 flex flex-col">
                     <div class="flex flex-wrap justify-between items-start mb-4 gap-3">
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.05] text-slate-300 text-[11px] font-medium" data-i18n="p1_tag">Independent product · Previous project</span>
-                        <a href="https://sirekees.com/" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center rounded-full border border-white/10 px-3 text-xs font-medium text-slate-300 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-white" data-i18n="link_live">Live site ↗</a>
+                        <a href="https://sirekees.com/" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center rounded-full border border-white/10 px-3 text-xs font-medium text-slate-300 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-white" data-i18n="sirekees_docs">Product site ↗</a>
                     </div>
                     <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-white transition" data-i18n="p1_title">Sirekees</h3>
                     <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-grow" data-i18n="p1_desc">
@@ -263,7 +283,7 @@
                     </div>
                 </article>
 
-                <article class="fade-up group rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6 hover:border-white/20 hover:bg-white/[0.06] transition-all duration-300 flex flex-col">
+                <article id="night-port" class="fade-up group rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6 hover:border-white/20 hover:bg-white/[0.06] transition-all duration-300 flex flex-col">
                     <div class="flex flex-wrap justify-between items-start mb-4 gap-3">
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.05] text-slate-300 text-[11px] font-medium" data-i18n="p_night_port_tag">Roblox · In development</span>
                     </div>
@@ -447,6 +467,16 @@
     <script>
         const translations = {
             en: {
+                sirekees_docs: "Product site ↗",
+                easy_screenshot_link: "Open screenshot ↗",
+                easy_screenshot: "Easyaller start screen and workstation profile manager",
+                freight_example: "Example: if a shipment is missing dimensions, the workflow flags the gap before it prepares a price.",
+                freight_review_desc: "The operator checks the shipment details and draft quote before approving it for the customer.",
+                freight_review_title: "Review before sending",
+                freight_price_desc: "Pricing uses rate data and explicit rules so the operator can review how the draft was calculated.",
+                freight_price_title: "Apply pricing rules",
+                freight_intake_desc: "AI extracts shipment details from the request. Validation flags missing fields before pricing starts.",
+                freight_intake_title: "Extract and validate",
                 p_night_port_desc: "I’m developing an atmospheric fishing and exploration game. My work spans fishing and boat controls, contract navigation, and adapting the HUD and interactions for touch screens.",
                 p_night_port_tag: "Roblox · In development",
                 link_source: "View source ↗",
@@ -462,10 +492,10 @@
                 nav_stack: "How I work",
                 hero_status: "AI Freight Desk · In development",
                 hero_location: "Kazakhstan · GMT+5",
-                hero_h1: "I automate business workflows and connect the systems behind them.",
-                hero_role: "AI Automation & Integration Engineer | Product Builder",
-                hero_desc: "I use n8n, APIs, webhooks, and Python to connect tools, turn incoming requests into structured data, and give operators a clear place to review exceptions.",
-                btn_projects: "Explore projects",
+                hero_h1: "Business automation & API integrations",
+                hero_role: "Denis · Independent developer based in Kazakhstan",
+                hero_desc: "I connect the tools teams already use, automate their handoffs, and build Python services where a workflow needs custom logic or stored state.",
+                btn_projects: "See selected work",
                 btn_github: "GitHub",
                 btn_contact: "Telegram",
                 link_live: "Live site ↗",
@@ -473,11 +503,10 @@
                 about_intro: "I work on business automation, API integrations, and backend workflows.",
                 about_skills: "I use n8n for orchestration and Python, FastAPI, and PostgreSQL for workflows that need custom logic or persistent state.",
                 about_current: "My IT support background shapes how I build. I design for the people who run the workflow and need to understand what happened when a step fails.",
-                projects_title: "Featured projects",
+                projects_title: "Selected work",
                 p0_tag_active: "MVP in development · Logistics automation",
                 p0_title: "AI Freight Desk",
-                p0_desc: "I’m building a request-to-quote workflow for freight forwarders and 3PL teams. It extracts and validates shipment details, applies pricing rules to rate data, and prepares a draft that an operator reviews before sending.",
-                p0_flow: "Inbound request → Validated shipment details → Quote draft → Operator approval",
+                p0_desc: "Freight teams need shipment details and matching rates before they can quote. I’m building a request-to-quote MVP that turns inbound requests into drafts an operator can review.",
                 p1_tag: "Independent product · Previous project",
                 p1_title: "Sirekees",
                 p1_desc: "I built and operated a SaaS product for small businesses that combines booking with AI-assisted customer messaging. The assistant uses business data to answer routine questions and hands off conversations that need the owner’s attention.",
@@ -527,6 +556,16 @@
                 footer_text: "Built by darknesslake. Hosted on GitHub Pages."
             },
             ru: {
+                sirekees_docs: "Сайт продукта ↗",
+                easy_screenshot_link: "Открыть скриншот ↗",
+                easy_screenshot: "Главный экран Easyaller и управление профилями рабочих станций",
+                freight_example: "Пример: если в заявке нет габаритов груза, процесс отметит недостающие данные до расчёта цены.",
+                freight_review_desc: "Специалист проверяет параметры перевозки и черновик котировки, прежде чем согласовать отправку клиенту.",
+                freight_review_title: "Проверка перед отправкой",
+                freight_price_desc: "Цена рассчитывается по тарифам и заданным правилам. Специалист может проверить, как получилась сумма.",
+                freight_price_title: "Расчёт по правилам",
+                freight_intake_desc: "AI извлекает параметры перевозки из заявки. Проверка отмечает недостающие данные до расчёта цены.",
+                freight_intake_title: "Извлечение и проверка",
                 p_night_port_desc: "Разрабатываю атмосферную игру о рыбалке и исследовании островов. Работаю над управлением удочкой и лодкой, навигацией по контрактам, а также адаптацией интерфейса и взаимодействий для сенсорных экранов.",
                 p_night_port_tag: "Roblox · В разработке",
                 link_source: "Исходный код ↗",
@@ -542,9 +581,9 @@
                 nav_stack: "Как я работаю",
                 hero_status: "AI Freight Desk · В разработке",
                 hero_location: "Казахстан · GMT+5",
-                hero_h1: "Автоматизирую бизнес-процессы и связываю системы, на которых они работают.",
-                hero_role: "Инженер по AI-автоматизации и интеграциям | Product Builder",
-                hero_desc: "Использую n8n, API, вебхуки и Python, чтобы связывать сервисы, превращать входящие заявки в структурированные данные и передавать спорные случаи на проверку специалисту.",
+                hero_h1: "Автоматизация бизнеса и интеграции через API",
+                hero_role: "Денис · Независимый разработчик из Казахстана",
+                hero_desc: "Связываю сервисы, которыми уже пользуются команды, автоматизирую передачу задач и пишу сервисы на Python там, где нужна своя логика или хранение состояния.",
                 btn_projects: "Посмотреть проекты",
                 btn_github: "GitHub",
                 btn_contact: "Telegram",
@@ -553,11 +592,10 @@
                 about_intro: "Занимаюсь автоматизацией бизнеса, интеграциями через API и серверными процессами.",
                 about_skills: "Использую n8n для управления процессами, а Python, FastAPI и PostgreSQL — когда нужна отдельная логика или хранение состояния.",
                 about_current: "Опыт технической поддержки влияет на мой подход. Я проектирую процессы так, чтобы человек мог понять причину сбоя и продолжить работу.",
-                projects_title: "Ключевые проекты",
+                projects_title: "Избранные проекты",
                 p0_tag_active: "MVP в разработке · Автоматизация логистики",
                 p0_title: "AI Freight Desk",
-                p0_desc: "Разрабатываю процесс подготовки котировок для экспедиторов и 3PL-команд. Он извлекает и проверяет параметры перевозки, применяет правила расчёта к тарифам и готовит черновик, который специалист проверяет перед отправкой.",
-                p0_flow: "Входящая заявка → Проверка данных перевозки → Черновик котировки → Согласование",
+                p0_desc: "Чтобы подготовить котировку, логистам нужны параметры груза и подходящий тариф. Я разрабатываю MVP, который превращает входящие заявки в черновики для проверки специалистом.",
                 p1_tag: "Независимый продукт · Предыдущий проект",
                 p1_title: "Sirekees",
                 p1_desc: "Создал и поддерживал SaaS для малого бизнеса, который объединяет бронирование и общение с клиентами через AI-ассистента. Ассистент отвечает на типовые вопросы по данным компании и передаёт владельцу диалоги, требующие его участия.",
@@ -620,6 +658,10 @@
             const selectedLang = translations[lang] ? lang : 'en';
             const copy = translations[selectedLang];
             currentLang = selectedLang;
+
+            document.querySelectorAll('[data-i18n-alt]').forEach(image => {
+                image.alt = copy[image.dataset.i18nAlt];
+            });
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
@@ -726,4 +768,5 @@
 </body>
 
 </html>
+
 
